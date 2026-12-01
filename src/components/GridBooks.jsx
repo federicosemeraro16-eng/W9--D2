@@ -39,10 +39,10 @@ class GridBooks extends Component {
             <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
               <Card className="book-card h-100 gap-3">
                 <Card.Img variant="top" src={book.img} />
-                <Card.Body>
+                <Card.Body className="d-flex flex-column">
                   <Card.Title>{book.title}</Card.Title>
-                  <Card.Text>
-                    {book.price}
+                  <Card.Text className="mt-auto">
+                    {book.price}€
                   </Card.Text>
                 </Card.Body>
               </Card>
