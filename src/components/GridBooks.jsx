@@ -30,13 +30,13 @@ class GridBooks extends Component {
     return (
       <Container as='main'className="mt-4">
         <ButtonGroup aria-label="Filter Books buttons">
-          <Button onClick={() => { this.order('title') }} variant="light">Titolo</Button>
-          <Button onClick={() => { this.order('asc') }} variant="light">Prezzo &uarr;</Button>
-          <Button onClick={() => { this.order('desc') }} variant="light">Prezzo &darr;</Button>
+          <Button onClick={() => { this.order('title') }} variant="outline-dark">Titolo</Button>
+          <Button onClick={() => { this.order('asc') }} variant="outline-dark">Prezzo &uarr;</Button>
+          <Button onClick={() => { this.order('desc') }} variant="outline-dark">Prezzo &darr;</Button>
         </ButtonGroup>
         <Row className="mt-3">
           {this.state.books.map((book) => (
-            <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
+            <Col key={book.asin} s={12} md={4} xl={3} className="mb-4">
               <Card className="book-card h-100 gap-3">
                 <Card.Img variant="top" src={book.img} />
                 <Card.Body className="d-flex flex-column">
