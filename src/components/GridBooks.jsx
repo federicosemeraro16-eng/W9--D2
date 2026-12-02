@@ -1,12 +1,12 @@
 import { Component } from "react";
 import fantasy from "../data/fantasy.json"
-import { Button, ButtonGroup, Container,Row,Col,Card} from "react-bootstrap";
+import { Button, ButtonGroup, Container, Row, Col, Form } from "react-bootstrap";
 import './GridBooks.css'
+import SingleBook from "./SingleBook";
 
 class GridBooks extends Component {
-
-  state = { books: fantasy }
-
+  // si mette cosi perché la ricerca parte da un campo vuoto
+  state = { books: fantasy, query: '' }
   order = (type) => {
     const booksToSort = [...this.state.books];
     if (type === 'asc') {
@@ -26,26 +26,22 @@ class GridBooks extends Component {
 
 
 
+
+
   render() {
+    const filteredBooks = this.state.books.filter((book) => book.title.trim().toLocaleLowerCase().includes(this.state.query.trim().toLowerCase()))
     return (
-      <Container as='main'className="mt-4">
+      <Container as='main' className="mt-4">
+        <Form.Control className='mb-2 w-75' value={this.state.query} onChange={(e) => this.setState({ query: e.target.value })} />
         <ButtonGroup aria-label="Filter Books buttons">
           <Button onClick={() => { this.order('title') }} variant="outline-dark">Titolo</Button>
           <Button onClick={() => { this.order('asc') }} variant="outline-dark">Prezzo &uarr;</Button>
           <Button onClick={() => { this.order('desc') }} variant="outline-dark">Prezzo &darr;</Button>
         </ButtonGroup>
         <Row className="mt-3">
-          {this.state.books.map((book) => (
-            <Col key={book.asin} s={12} md={4} xl={3} className="mb-4">
-              <Card className="book-card h-100 gap-3">
-                <Card.Img variant="top" src={book.img} />
-                <Card.Body className="d-flex flex-column">
-                  <Card.Title>{book.title}</Card.Title>
-                  <Card.Text className="mt-auto">
-                    {book.price}€
-                  </Card.Text>
-                </Card.Body>
-              </Card>
+          {filteredBooks.map((book) => (
+            <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
+              <SingleBook book={book} />
             </Col>
           ))}
         </Row>
