@@ -1,6 +1,6 @@
 import { Component } from "react";
 import fantasy from "../data/fantasy.json"
-import { Button, ButtonGroup, Container, Row, Col, Form } from "react-bootstrap";
+import { Button, ButtonGroup, Container, Row, Col, Form, FormLabel } from "react-bootstrap";
 import './GridBooks.css'
 import SingleBook from "./SingleBook";
 
@@ -36,11 +36,11 @@ class GridBooks extends Component {
       let matchPrice = true;
 
       if(this.state.filterOption ==='low'){
-        matchPrice = book.price <10
+        matchPrice = book.price <=10;
       }else if(this.state.filterOption ==='midd'){
-        matchPrice = book.price >= 10 && book.price <= 20
+        matchPrice = book.price <= 15; 
       }else if(this.state.filterOption ==='high'){
-        matchPrice = book.price >20
+        matchPrice = book.price <=20
       }
       return matchTitle && matchPrice
   })
@@ -51,13 +51,15 @@ class GridBooks extends Component {
 
 
 
-      const options = [{ id: 1, value: '', text: 'Tutti' }, { id: 2, value: 'low', text: 'Sotto i 10€' }, { id: 3, value: 'midd', text: 'Tra 10€ e 20€' }, { id: 4, value: 'high', text: 'Sopra i 20€' }]
+      const options = [{ id: 1, value: '', text: 'Tutti' }, { id: 2, value: 'low', text: 'Fino a 10€' }, { id: 3, value: 'midd', text: 'Fino a 15€' }, { id: 4, value: 'high', text: 'Fino a 20€' }]
       return (
         <Container as='main' className="mt-4">
           <Row>
             <Col xs={8}>
-              <Form.Control className='mb-2 w-75' value={this.state.query} onChange={(e) => this.setState({ query: e.target.value })} /></Col>
+            <FormLabel>Cerca un libro</FormLabel>
+              <Form.Control className='mb-2 w-75' placeholder="Titolo..." value={this.state.query} onChange={(e) => this.setState({ query: e.target.value })} /></Col>
             <Col xs={4}>
+            <FormLabel>Prezzo Massimo : </FormLabel>
               <Form.Select value={this.state.filterOption} onChange={(e) => this.setState({ filterOption: e.target.value })}>
                 {options.map((option) => <option value={option.value} key={option.id}>{option.text}</option>)}
               </Form.Select>
@@ -70,6 +72,7 @@ class GridBooks extends Component {
             <Button onClick={() => { this.order('asc') }} variant="outline-dark">Prezzo &uarr;</Button>
             <Button onClick={() => { this.order('desc') }} variant="outline-dark">Prezzo &darr;</Button>
           </ButtonGroup>
+          <p>{filteredBooks.length} Libri trovati</p>
           <Row className="mt-3">
             {filteredBooks.map((book) => (
               <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
