@@ -72,7 +72,7 @@ class GridBooks extends Component {
             <Button onClick={() => { this.order('asc') }} variant="outline-dark">Prezzo &uarr;</Button>
             <Button onClick={() => { this.order('desc') }} variant="outline-dark">Prezzo &darr;</Button>
           </ButtonGroup>
-          <p>{filteredBooks.length} Libri trovati</p>
+          <p className="mt-2">{filteredBooks.length} Libri trovati</p>
           <Row className="mt-3">
             {filteredBooks.map((book) => (
               <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
