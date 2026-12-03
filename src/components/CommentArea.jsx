@@ -11,7 +11,7 @@ class CommentArea extends Component {
     newReview: { comment: "", rate: "1" },
   };
 
-  // GET → lezione di oggi
+  
   componentDidMount = async () => {
     this.setState({ isLoading: true, error: null });
     try {
@@ -28,13 +28,13 @@ class CommentArea extends Component {
     }
   };
 
-  // un handler per tutti i campi → lezione di ieri
+   
   handleChange = (e) => {
     const { name, value } = e.target;
     this.setState({ newReview: { ...this.state.newReview, [name]: value } });
   };
 
-  // POST → lezione di oggi
+  
   sendReview = async (e) => {
     e.preventDefault();
     this.setState({ error: null, success: false });
@@ -59,7 +59,7 @@ class CommentArea extends Component {
     }
   };
 
-  // DELETE (extra) → lezione di oggi + filter
+   
   deleteReview = async (id) => {
     this.setState({ error: null });
     try {
@@ -77,7 +77,7 @@ class CommentArea extends Component {
   render() {
     return (
       <>
-        {/* FORM → controlled input */}
+        
         <Form onSubmit={this.sendReview}>
           <Form.Group className="mb-3">
             <Form.Label>Recensione</Form.Label>
@@ -102,11 +102,11 @@ class CommentArea extends Component {
           <Button type="submit" variant="primary">Invia</Button>
         </Form>
 
-        {/* AVVISI → && come loader ed errore */}
+        
         {this.state.success && <Alert variant="success" className="mt-3">Recensione inviata!</Alert>}
         {this.state.error && <Alert variant="warning" className="mt-3">Errore: {this.state.error}</Alert>}
 
-        {/* LISTA → map + key */}
+       
         <h6 className="mt-4">Recensioni</h6>
         {this.state.isLoading && <Spinner animation="border" size="sm" />}
         <ListGroup>
