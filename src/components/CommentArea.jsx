@@ -57,6 +57,10 @@ class CommentArea extends Component {
 
   sendReview = async (e) => {
     e.preventDefault();
+    if (!this.props.asinId) {
+      this.setState({ error: 'Seleziona un libro per scrivere la recensione' })
+      return
+    }
     this.setState({ error: null, success: false });
     try {
       const response = await fetch(`${baseUrl}/comments/`, {
@@ -120,6 +124,7 @@ class CommentArea extends Component {
             </Form.Select>
           </Form.Group>
           <Button type="submit" variant="primary">Invia</Button>
+
         </Form>
 
 
