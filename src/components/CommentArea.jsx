@@ -11,30 +11,50 @@ class CommentArea extends Component {
     newReview: { comment: "", rate: "1" },
   };
 
-  
-  componentDidMount = async () => {
-    this.setState({ isLoading: true, error: null });
-    try {
-      const response = await fetch(`${baseUrl}/comments/${this.props.asinId}`, {
-        headers: { Authorization: `Bearer ${Token}` },
-      });
-      if (!response.ok) throw new Error(`Errore: ${response.status}`);
-      const data = await response.json();
-      this.setState({ reviews: data });
-    } catch (error) {
-      this.setState({ error: error.message });
-    } finally {
-      this.setState({ isLoading: false });
-    }
-  };
 
-   
+
+  loadReviews = async () => {
+    console.log("carico:", this.props.asinId)
+
+    if (this.props.asinId !== null) {
+      this.setState({ isLoading: true, error: null });
+      try {
+        const response = await fetch(`${baseUrl}/comments/${this.props.asinId}`, {
+          headers: { Authorization: `Bearer ${Token}` },
+        });
+        if (!response.ok) throw new Error(`Errore: ${response.status}`);
+        const data = await response.json();
+        this.setState({ reviews: data });
+      } catch (error) {
+        this.setState({ error: error.message });
+      } finally {
+        this.setState({ isLoading: false });
+      }
+
+    }
+  }
+
+
+
+  componentDidMount = async () => {
+
+    this.loadReviews();
+  }
+
+
+  componentDidUpdate = async (prevProps) => {
+    if (prevProps.asinId !== this.props.asinId) {
+      this.loadReviews();
+    }
+  }
+
+
   handleChange = (e) => {
     const { name, value } = e.target;
     this.setState({ newReview: { ...this.state.newReview, [name]: value } });
   };
 
-  
+
   sendReview = async (e) => {
     e.preventDefault();
     this.setState({ error: null, success: false });
@@ -59,7 +79,7 @@ class CommentArea extends Component {
     }
   };
 
-   
+
   deleteReview = async (id) => {
     this.setState({ error: null });
     try {
@@ -77,7 +97,7 @@ class CommentArea extends Component {
   render() {
     return (
       <>
-        
+
         <Form onSubmit={this.sendReview}>
           <Form.Group className="mb-3">
             <Form.Label>Recensione</Form.Label>
@@ -102,11 +122,11 @@ class CommentArea extends Component {
           <Button type="submit" variant="primary">Invia</Button>
         </Form>
 
-        
+
         {this.state.success && <Alert variant="success" className="mt-3">Recensione inviata!</Alert>}
         {this.state.error && <Alert variant="warning" className="mt-3">Errore: {this.state.error}</Alert>}
 
-       
+
         <h6 className="mt-4">Recensioni</h6>
         {this.state.isLoading && <Spinner animation="border" size="sm" />}
         <ListGroup>

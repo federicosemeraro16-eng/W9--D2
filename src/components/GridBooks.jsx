@@ -76,7 +76,7 @@ class GridBooks extends Component {
           <Row className="mt-3">
             {filteredBooks.map((book) => (
               <Col key={book.asin} xs={12} md={4} xl={3} className="mb-4">
-                <SingleBook book={book} />
+                <SingleBook book={book} selectBook ={this.props.selectBook}/>
               </Col>
             ))}
           </Row>
