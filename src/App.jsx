@@ -19,7 +19,7 @@ class App extends Component {
 
   selectBook = (book) => {
     this.setState({ isSelected: book })
-    console.log("selezionato:", book)
+   
   }
 
   render() {
